@@ -9,13 +9,11 @@
 </head>
 <body>
 <header class="hero">
-  <img src="icon.png" alt="">
+  <div class="stack"><img src="icon.png" alt=""></div>
   <h1>CLISTO</h1>
-  <p>リンクも画像も、保存してまた出会う。</p>
+  <p class="tagline">STOCK YOUR CURIOSITY.</p>
+  <p class="sub">好きが溜まる。楽しみが増える。</p>
   <span class="page-chip">サポート</span>
-  <div class="timeline-strip" aria-hidden="true">
-    <span class="c-teal"></span><span class="c-yellow"></span><span class="c-green"></span><span class="c-blue"></span><span class="c-red"></span><span class="c-purple"></span>
-  </div>
 </header>
 
 <main>
@@ -26,16 +24,16 @@
   <span class="badge">基本の使い方</span>
   <div class="card">
     <ul class="checklist">
-      <li><span class="check c-teal">1</span><span>Safari・X・写真などの共有ボタンから <span class="ui">CLISTO に保存</span>(いちばん簡単)</span></li>
-      <li><span class="check c-yellow">2</span><span>アプリの下の <span class="ui">＋</span> から、リンク・メモ・画像・ファイルを保存</span></li>
-      <li><span class="check c-green">3</span><span>カードを押すと、元のページや画像がすぐ開きます。詳細は <span class="ui">…</span> から</span></li>
+      <li><span class="check">1</span><span>Safari・X・写真などの共有ボタンから <span class="ui">CLISTO に保存</span>(いちばん簡単)</span></li>
+      <li><span class="check">2</span><span>アプリの下の <span class="ui">＋</span> から、リンク・メモ・画像・ファイルを保存</span></li>
+      <li><span class="check">3</span><span>カードを押すと、元のページや画像がすぐ開きます。詳細は <span class="ui">…</span> から</span></li>
     </ul>
     <p>保存するときに整理する必要はありません。まとめたくなったら、あとからコレクションやタグを付けられます。</p>
   </div>
 
   <span class="badge">画面</span>
-  <section class="card b-teal">
-    <h2>ホーム</h2>
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>ホーム</h2>
     <p class="lead">いつも使うものを、すぐ開く場所です。</p>
     <ul class="steps">
       <li>カバー: 好きな画像やポストを1件、大きく飾れます(ストックの詳細 → <span class="ui">カバー</span>)</li>
@@ -45,8 +43,8 @@
     </ul>
   </section>
 
-  <section class="card b-yellow">
-    <h2>クリップ</h2>
+  <section class="card">
+    <h2><span class="icon hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.9-8.9a3.4 3.4 0 0 1 4.8 4.8l-8.9 8.9a1.7 1.7 0 0 1-2.4-2.4l8.2-8.2"/></svg></span>クリップ</h2>
     <p class="lead">今必要なもの・やることを、<mark>用が済むまで手元に挟んでおく</mark>場所です。</p>
     <ul class="steps">
       <li>期限: 今日/明日まで/今週中/1週間/1か月/完了するまで/日付を指定</li>
@@ -57,8 +55,8 @@
     </ul>
   </section>
 
-  <section class="card b-green">
-    <h2>ストック</h2>
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M6 5h12M8 2h8"/></svg></span>ストック</h2>
     <p class="lead">保存したものを、探す・まとめる場所です。</p>
     <ul class="steps">
       <li>すべて/コレクション/未整理 を切り替え</li>
@@ -68,8 +66,8 @@
     </ul>
   </section>
 
-  <section class="card b-blue">
-    <h2>再発見</h2>
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>再発見</h2>
     <p class="lead">保存したまま忘れていたものに、また出会う場所です。</p>
     <ul class="steps">
       <li>フィード: 自分が集めたものだけが流れます</li>
@@ -78,8 +76,8 @@
     </ul>
   </section>
 
-  <section class="card b-purple">
-    <h2>ウィジェット</h2>
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></span>ウィジェット</h2>
     <p class="lead">ホーム画面を長押し → <span class="ui">＋</span> → <span class="ui">CLISTO</span> から追加します。</p>
     <ul class="steps">
       <li>小: 今日の1件(毎日入れ替わります)</li>
@@ -89,7 +87,7 @@
 
   <span class="badge">よくある質問</span>
   <details class="card faq">
-    <summary><span class="q c-teal">Q</span>共有メニューに「CLISTO に保存」が出てきません。</summary>
+    <summary><span class="q">Q</span>共有メニューに「CLISTO に保存」が出てきません。</summary>
     <ol class="steps">
       <li>共有の一覧のアプリの並びを右端までスクロールして <span class="ui">その他</span> を押す</li>
       <li><span class="ui">編集</span> から CLISTO をオンにする(よく使うなら「よく使う項目」に追加)</li>
@@ -97,15 +95,15 @@
     <p>一度アプリを開いてから試すと出てくることもあります。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-yellow">Q</span>タイトルや画像が出ません。</summary>
+    <summary><span class="q">Q</span>タイトルや画像が出ません。</summary>
     <p>保存したあと、タイトルや画像は<mark>少しずつ自動で取得</mark>します。通信できないときやサイトが対応していないときは、URL のまま表示されます。ストックの詳細から、取り直したりタイトルを書き換えたりできます。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-green">Q</span>ピン留めとクリップは何が違いますか?</summary>
+    <summary><span class="q">Q</span>ピン留めとクリップは何が違いますか?</summary>
     <p>ピン留めは、会員証や時刻表のように<mark>繰り返し使うもの</mark>をいつも手元に置くためのものです。クリップは、明日行くお店や今週の予約のように<mark>用が済むまで</mark>手元に置くためのものです。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-blue">Q</span>機種変更でデータを引き継げますか?</summary>
+    <summary><span class="q">Q</span>機種変更でデータを引き継げますか?</summary>
     <p>はい。<mark>設定のバックアップで引き継げます。</mark></p>
     <ol class="steps">
       <li>古い iPhone: 設定 → <span class="ui">バックアップを書き出す</span> → <span class="ui">すべて(.zip)</span> →「ファイル」の iCloud Drive などに保存</li>
@@ -114,15 +112,15 @@
     <p>「すべて(.zip)」には画像・ファイルの本体も入ります。「データだけ(.json)」では画像・ファイルは戻せません。iPhone 全体のバックアップから復元した場合も引き継がれます。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-red">Q</span>ほかのアプリのブックマークを移せますか?</summary>
+    <summary><span class="q">Q</span>ほかのアプリのブックマークを移せますか?</summary>
     <p>設定 → <span class="ui">ほかのアプリから取り込む</span> で、ブラウザ(Safari・Chrome・Firefox・Edge)のブックマークの書き出しファイル、Pocket・Raindrop の書き出し(HTML・CSV)を読み込めます。フォルダはコレクションにできます。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-purple">Q</span>間違えて削除しました。</summary>
+    <summary><span class="q">Q</span>間違えて削除しました。</summary>
     <p>削除したものは<mark>ゴミ箱に30日間</mark>残ります。設定 → <span class="ui">ゴミ箱</span> から戻せます。クリップの「済んだ」は、通知の <span class="ui">取り消す</span> か、その日のうちならチェックを押すと戻せます。</p>
   </details>
   <details class="card faq">
-    <summary><span class="q c-teal">Q</span>データはどこに保存されますか?</summary>
+    <summary><span class="q">Q</span>データはどこに保存されますか?</summary>
     <p>保存したものはすべて<mark>お使いの iPhone の中だけ</mark>に保存され、開発者のサーバーへは送られません。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
   </details>
 
@@ -136,6 +134,7 @@
 
 <footer>
   <a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a>
+  <div class="tag">STOCK YOUR CURIOSITY.</div>
   <div>© rokunanabox</div>
 </footer>
 </body>
