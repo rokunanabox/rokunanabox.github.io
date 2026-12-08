@@ -59,10 +59,24 @@
     <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M6 5h12M8 2h8"/></svg></span>ストック</h2>
     <p class="lead">保存したものを、探す・まとめる場所です。</p>
     <ul class="steps">
-      <li>すべて/コレクション/未整理 を切り替え</li>
+      <li>上から 検索 → コレクション(先頭は「未整理」)→ すべてのストック の順に並びます</li>
+      <li>検索欄から、タイトル・本文・タグ・ファイル名で検索。「いつ頃」「どこで見つけた」などの手がかりからも探せます</li>
+      <li>コレクションの下の <span class="ui">アーカイブ</span> <span class="ui">ゴミ箱</span> から、しまったもの・消したものを開けます</li>
       <li>表示: リスト/グリッド/マガジン/スナップ</li>
-      <li>上の検索欄から、タイトル・本文・タグ・ファイル名で検索。「いつ頃」「どこで見つけた」などの手がかりからも探せます</li>
-      <li>左にスワイプ: クリップ・ピン留め・削除。長押しでまとめて選択</li>
+      <li>左にスワイプ: クリップ・ピン留め・アーカイブ・削除。<span class="ui">選択</span> または長押しでまとめて操作</li>
+      <li>動かすと、上のお知らせに <span class="ui">見る</span>(行き先を開く)と <span class="ui">取り消す</span> が出ます</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg></span>コレクションとタグ</h2>
+    <p class="lead">コレクションの中は、<mark>タグでタブのように分けられます</mark>(5個まで)。</p>
+    <ul class="steps">
+      <li>コレクションを開いて、上の <span class="ui">＋ タグ</span> で作ります</li>
+      <li>空のタグの <span class="ui">入れるものを選ぶ</span> から、中に入れるものを選びます</li>
+      <li>タグを長押し: 名前を変える・並べ替え・外す(外しても中のストックは残ります)</li>
+      <li>コレクションの中でまとめて選んで <span class="ui">移動</span> すると、別のコレクションへ移せます</li>
+      <li>コレクションの編集で「コレクションの中だけに表示」「再発見に出さない」を選べます</li>
     </ul>
   </section>
 
@@ -80,8 +94,9 @@
     <h2><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></span>ウィジェット</h2>
     <p class="lead">ホーム画面を長押し → <span class="ui">＋</span> → <span class="ui">CLISTO</span> から追加します。</p>
     <ul class="steps">
-      <li>小: 今日の1件(毎日入れ替わります)</li>
-      <li>中: ピン留め4件</li>
+      <li>今日の1件(小): 毎日入れ替わります</li>
+      <li>ピン留め(中): よく使うもの4件</li>
+      <li>今日のクリップ(小・中): 今日までのクリップとやること</li>
     </ul>
   </section>
 
@@ -116,8 +131,12 @@
     <p>設定 → <span class="ui">ほかのアプリから取り込む</span> で、ブラウザ(Safari・Chrome・Firefox・Edge)のブックマークの書き出しファイル、Pocket・Raindrop の書き出し(HTML・CSV)を読み込めます。フォルダはコレクションにできます。</p>
   </details>
   <details class="card faq">
+    <summary><span class="q">Q</span>アーカイブと削除は何が違いますか?</summary>
+    <p>アーカイブは<mark>消さずにしまう</mark>ことです。ホーム・一覧・再発見には出なくなりますが、ずっと残ります。ストックの <span class="ui">アーカイブ</span> から開き、選んで <span class="ui">戻す</span> で元に戻せます。削除したものはゴミ箱に入り、30日で消えます。</p>
+  </details>
+  <details class="card faq">
     <summary><span class="q">Q</span>間違えて削除しました。</summary>
-    <p>削除したものは<mark>ゴミ箱に30日間</mark>残ります。設定 → <span class="ui">ゴミ箱</span> から戻せます。クリップの「済んだ」は、通知の <span class="ui">取り消す</span> か、その日のうちならチェックを押すと戻せます。</p>
+    <p>削除したものは<mark>ゴミ箱に30日間</mark>残ります。ストックの <span class="ui">ゴミ箱</span> から戻せます。消した直後なら、お知らせの <span class="ui">取り消す</span> でも戻せます。クリップの「済んだ」は、通知の <span class="ui">取り消す</span> か、その日のうちならチェックを押すと戻せます。</p>
   </details>
   <details class="card faq">
     <summary><span class="q">Q</span>データはどこに保存されますか?</summary>
