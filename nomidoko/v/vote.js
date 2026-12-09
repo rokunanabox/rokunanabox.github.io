@@ -27,20 +27,32 @@
     if (!pub) return;
     $('ttl').textContent = dayText(pub.date) + 'のお店';
     $('lead').textContent = (pub.nick ? pub.nick + 'さん' : '飲みドコの人') + 'から、お店の候補が届いています。';
-    const e = new Date(pub.exp); $('due').textContent = isOpen() ? `受付は ${e.getMonth() + 1}月${e.getDate()}日 ${e.getHours()}時まで` : '';
+    const e = new Date(pub.exp); $('due').textContent = isOpen() ? `受付は ${e.getMonth() + 1}月${e.getDate()}日 ${e.getHours()}:${String(e.getMinutes()).padStart(2, '0')} まで` : '';
     $('closed').classList.toggle('hide', isOpen());
     const g = pub.go !== '' && pub.shops[+pub.go];
     $('dec').classList.toggle('hide', !g);
     if (g) { $('decN').textContent = g.name; const u = safeUrl(g.url); $('decMap').href = u || '#'; $('decMap').classList.toggle('hide', !u); }
     const others = votes.filter(v => v.id !== uid);
     $('list').innerHTML = pub.shops.map((s, i) => {
-      const k = String(i), my = mine[k], u = safeUrl(s.url);
+      const k = String(i), my = mine[k], u = safeUrl(s.url), h = s.hp && hp[s.hp];
       const w = others.filter(v => v.v[k] === 2).map(v => v.name), o = others.filter(v => v.v[k] === 1).map(v => v.name);
       const btn = (val, label) => `<button class="vb${my === val ? ' on' + val : ''}" data-i="${k}" data-v="${val}"${isOpen() ? '' : ' disabled'}>${label}</button>`;
-      return `<div class="shop${g && +pub.go === i ? ' go' : ''}"><div class="nm">${esc(s.name)}</div>${s.area ? `<div class="ar">${esc(s.area)}</div>` : ''}
-        <div class="row">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">地図・お店の情報 ↗</a>` : '<span style="margin-right:auto"></span>'}${btn(2, '◎')}${btn(1, '○')}${btn(0, '×')}</div>
+      // ホットペッパーの店: 写真・ジャンル・予算・営業時間・住所・アクセスを、その場で取って出す(保存はしない)
+      const photo = h && safeUrl((h.photo && h.photo.pc && h.photo.pc.l) || (h.photo && h.photo.mobile && h.photo.mobile.l));
+      const info = h ? [h.genre && h.genre.name, h.budget && h.budget.name && '予算 ' + h.budget.name].filter(Boolean).join(' ・ ') : (s.genre || '');
+      const det = h ? [h.open && '🕘 ' + h.open, h.mobile_access && '🚃 ' + h.mobile_access, h.address && '📍 ' + h.address].filter(Boolean) : [];
+      const hpUrl = h && safeUrl(h.urls && h.urls.pc);
+      const links = [u && `<a href="${esc(u)}" target="_blank" rel="noopener">Google マップ ↗</a>`, hpUrl && `<a href="${esc(hpUrl)}" target="_blank" rel="noopener">ホットペッパー ↗</a>`,
+        ...(s.links || []).map(safeUrl).filter(Boolean).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(linkLabel(x))} ↗</a>`)].filter(Boolean);
+      return `<div class="shop${g && +pub.go === i ? ' go' : ''}">
+        ${photo ? `<img class="ph" src="${esc(photo)}" alt="" loading="lazy"><div class="cr">画像提供：ホットペッパー グルメ</div>` : ''}
+        <div class="nm">${esc(s.name)}</div>${s.area || info ? `<div class="ar">${esc([s.area, info].filter(Boolean).join(' ・ '))}</div>` : ''}
+        ${det.length ? `<div class="det">${det.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
+        ${links.length ? `<div class="lk">${links.join('')}</div>` : ''}
+        <div class="row"><span style="margin-right:auto"></span>${btn(2, '◎')}${btn(1, '○')}${btn(0, '×')}</div>
         ${w.length || o.length ? `<div class="who">${w.length ? `<b>◎ ${esc(w.join('、'))}</b>` : ''}${w.length && o.length ? '　' : ''}${o.length ? '○ ' + esc(o.join('、')) : ''}</div>` : ''}</div>`;
     }).join('');
+    $('hpc').classList.toggle('hide', !pub.shops.some(s => s.hp && hp[s.hp]));
     $('send').disabled = !isOpen(); $('send').classList.toggle('hide', !isOpen());   // 締め切ったら「送る」を出さない(下に重なって見づらいため)
   }
   $('list').addEventListener('click', e => {
@@ -66,9 +78,28 @@
     render();
   });
 
+  // ホットペッパーの店の情報(写真・予算など)。中継(Cloudflare Worker)にログインの証明を付けて、1軒ずつその場で取る。このページの中だけで覚える
+  const PROXY = 'https://sakabazu-hp.masaya-okami.workers.dev/';
+  const hp = {}, asked = new Set();
+  async function loadHp() {
+    const ids = pub.shops.map(s => s.hp).filter(x => typeof x === 'string' && /^[A-Za-z0-9]{1,40}$/.test(x) && !asked.has(x));
+    if (!ids.length || EMU && !window._hpTest) return;
+    ids.forEach(x => asked.add(x));
+    try {
+      const u = auth.currentUser || (await auth.signInAnonymously()).user, tok = await u.getIdToken();
+      await Promise.all(ids.map(async id => {
+        const r = await fetch(PROXY + '?id=' + encodeURIComponent(id), { headers: { Authorization: 'Bearer ' + tok } });
+        const d = r.ok ? await r.json() : null, s = d && d.results && Array.isArray(d.results.shop) && d.results.shop[0];
+        if (s) hp[id] = s;
+      }));
+    } catch (e) { console.warn('hp', e); }
+    render();
+  }
+  const linkLabel = u => { try { const h = new URL(u).hostname.replace(/^www\./, ''); const m = [[/tabelog\./, '食べログ'], [/instagram\./, 'Instagram'], [/(^|\.)x\.com$|twitter\./, 'X'], [/retty\./, 'Retty'], [/gnavi\./, 'ぐるなび'], [/facebook\./, 'Facebook'], [/line\.me/, 'LINE']]; for (const [r, l] of m) if (r.test(h)) return l; return h; } catch { return 'リンク'; } };
+
   db.doc('pub/' + key).onSnapshot(d => {
     if (!d.exists) { pub = null; show('gone'); return; }
-    pub = d.data(); show('main'); render();
+    pub = d.data(); show('main'); render(); loadHp();
   }, () => show('gone'));
   db.collection(`pub/${key}/votes`).onSnapshot(s => {
     votes = s.docs.map(d => { const x = d.data() || {}; return { id: d.id, name: String(x.name || '').slice(0, 20), v: x.v && typeof x.v === 'object' ? x.v : {} }; });

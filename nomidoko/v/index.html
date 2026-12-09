@@ -34,6 +34,10 @@
   .closed{background:#EFE6D6;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
   .app{display:block;text-align:center;background:var(--indigo);color:var(--on-indigo);border-radius:999px;padding:12px;text-decoration:none;font-weight:700;margin:22px 0 8px}
   #send{position:sticky;bottom:12px}
+  .ph{display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;background:#eee}
+  .cr{font-size:10.5px;color:var(--sub);text-align:right;margin:2px 0 6px}
+  .det{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:6px}
+  .lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px}
   .hide{display:none}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
@@ -59,6 +63,7 @@
     <input id="name" maxlength="20" placeholder="例: たろう" autocomplete="nickname">
     <p class="sub" style="margin-top:4px">◎ 行きたい / ○ いいよ / × パス を付けて、いちばん下の「送る」を押してください。名前と票は、ほかの人にも見えます。</p>
     <div id="list"></div>
+    <p class="note hide" id="hpc" style="text-align:center"><a href="http://webservice.recruit.co.jp/" target="_blank" rel="noopener">Powered by ホットペッパーグルメ Webサービス</a></p>
     <button id="send" type="button">送る</button>
     <p class="msg" id="msg"></p>
   </div>
