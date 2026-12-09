@@ -20,6 +20,10 @@
   const W = ['日', '月', '火', '水', '木', '金', '土'];
   const dayText = d => { const [y, m, dd] = d.split('-').map(Number); const t = new Date(y, m - 1, dd); return `${m}月${dd}日(${W[t.getDay()]})`; };
   let pub = null, votes = [], mine = {}, uid = '', dirty = false;
+  const opened = new Set();   // 開いている店(並びの番号)
+  // 写真のない店の頭文字の色(アプリの紋と同じ決め方)
+  const PAL = ['#B7282E', '#1F4E79', '#3A7D44', '#B07A12', '#5B3F8C', '#B4566E', '#2E7D7A', '#8A5A2B'];
+  const crest = n => { let h = 7; for (const ch of String(n || '')) h = (h * 31 + ch.codePointAt(0)) >>> 0; return PAL[h % PAL.length]; };
   $('name').value = store.get('nm-vote-name');
 
   const isOpen = () => pub && pub.open === true && pub.exp > Date.now();
@@ -44,18 +48,29 @@
       const hpUrl = h && safeUrl(h.urls && h.urls.pc);
       const links = [u && `<a href="${esc(u)}" target="_blank" rel="noopener">Google マップ ↗</a>`, hpUrl && `<a href="${esc(hpUrl)}" target="_blank" rel="noopener">ホットペッパー ↗</a>`,
         ...(s.links || []).map(safeUrl).filter(Boolean).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(linkLabel(x))} ↗</a>`)].filter(Boolean);
-      return `<div class="shop${g && +pub.go === i ? ' go' : ''}">
-        ${photo ? `<img class="ph" src="${esc(photo)}" alt="" loading="lazy"><div class="cr">画像提供：ホットペッパー グルメ</div>` : ''}
-        <div class="nm">${esc(s.name)}</div>${s.area || info ? `<div class="ar">${esc([s.area, info].filter(Boolean).join(' ・ '))}</div>` : ''}
-        ${det.length ? `<div class="det">${det.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
-        ${links.length ? `<div class="lk">${links.join('')}</div>` : ''}
-        <div class="row"><span style="margin-right:auto"></span>${btn(2, '◎')}${btn(1, '○')}${btn(0, '×')}</div>
-        ${w.length || o.length ? `<div class="who">${w.length ? `<b>◎ ${esc(w.join('、'))}</b>` : ''}${w.length && o.length ? '　' : ''}${o.length ? '○ ' + esc(o.join('、')) : ''}</div>` : ''}</div>`;
+      // 一覧の1行: 小さな写真(なければ頭文字)・店名・エリアとジャンル・みんなの票・◎○×。行を押すと開いて、写真・営業時間・住所・リンクが見える
+      const thumb = h && safeUrl((h.photo && h.photo.mobile && h.photo.mobile.s) || (h.photo && h.photo.pc && h.photo.pc.s) || photo);
+      const on = opened.has(k), hasMore = !!(photo || det.length || links.length);
+      return `<div class="shop${g && +pub.go === i ? ' go' : ''}${on ? ' open' : ''}">
+        <div class="hd2" data-o="${k}">
+          ${thumb ? `<img class="th" src="${esc(thumb)}" alt="" loading="lazy">` : `<div class="th tx" style="background:${crest(s.name)}">${esc([...String(s.name || '?')][0])}</div>`}
+          <div class="mid"><div class="nm">${esc(s.name)}</div>${s.area || info ? `<div class="ar">${esc([s.area, info].filter(Boolean).join(' ・ '))}</div>` : ''}
+            ${w.length || o.length ? `<div class="who">${w.length ? `<b>◎ ${esc(w.join('、'))}</b>` : ''}${w.length && o.length ? '　' : ''}${o.length ? '○ ' + esc(o.join('、')) : ''}</div>` : ''}</div>
+          ${hasMore ? `<span class="chev">${on ? '˄' : '˅'}</span>` : ''}
+        </div>
+        ${on ? `<div class="more">
+          ${photo ? `<img class="ph" src="${esc(photo)}" alt="" loading="lazy"><div class="cr">画像提供：ホットペッパー グルメ</div>` : ''}
+          ${det.length ? `<div class="det">${det.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
+          ${links.length ? `<div class="lk">${links.join('')}</div>` : ''}
+        </div>` : ''}
+        <div class="row">${hasMore && !on ? `<button class="mo" data-o="${k}">詳しく見る</button>` : '<span></span>'}<span class="vbs">${btn(2, '◎')}${btn(1, '○')}${btn(0, '×')}</span></div></div>`;
     }).join('');
     $('hpc').classList.toggle('hide', !pub.shops.some(s => s.hp && hp[s.hp]));
     $('send').disabled = !isOpen(); $('send').classList.toggle('hide', !isOpen());   // 締め切ったら「送る」を出さない(下に重なって見づらいため)
   }
   $('list').addEventListener('click', e => {
+    // 行(や「詳しく見る」)を押したら開く・閉じる。◎○× とリンクは除く
+    const oh = e.target.closest('[data-o]'); if (oh && !e.target.closest('a')) { const k = oh.dataset.o; if (opened.has(k)) opened.delete(k); else opened.add(k); render(); return; }
     const b = e.target.closest('.vb'); if (!b || b.disabled) return;
     const i = b.dataset.i, v = +b.dataset.v; if (mine[i] === v) delete mine[i]; else mine[i] = v;
     dirty = true; render();
