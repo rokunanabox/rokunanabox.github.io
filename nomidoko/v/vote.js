@@ -43,14 +43,15 @@
       const btn = (val, label) => `<button class="vb${my === val ? ' on' + val : ''}" data-i="${k}" data-v="${val}"${isOpen() ? '' : ' disabled'}>${label}</button>`;
       // ホットペッパーの店: 写真・ジャンル・予算・営業時間・住所・アクセスを、その場で取って出す(保存はしない)
       const photo = h && safeUrl((h.photo && h.photo.pc && h.photo.pc.l) || (h.photo && h.photo.mobile && h.photo.mobile.l));
-      const info = h ? [h.genre && h.genre.name, h.budget && h.budget.name && '予算 ' + h.budget.name].filter(Boolean).join(' ・ ') : (s.genre || '');
-      const det = h ? [h.open && '🕘 ' + h.open, h.mobile_access && '🚃 ' + h.mobile_access, h.address && '📍 ' + h.address].filter(Boolean) : [];
+      const info = h ? (h.genre && h.genre.name) || '' : (s.genre || '');
+      // 詳しい情報: 見出しと中身の表(予算・営業時間・アクセス・住所)。ジャンルは一覧の行に出しているので入れない
+      const det = h ? [['予算', h.budget && h.budget.name], ['営業時間', h.open], ['定休日', h.close], ['アクセス', h.mobile_access || h.access], ['住所', h.address]].filter(x => x[1]) : [];
       const hpUrl = h && safeUrl(h.urls && h.urls.pc);
-      const links = [u && `<a href="${esc(u)}" target="_blank" rel="noopener">Google マップ ↗</a>`, hpUrl && `<a href="${esc(hpUrl)}" target="_blank" rel="noopener">ホットペッパー ↗</a>`,
-        ...(s.links || []).map(safeUrl).filter(Boolean).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(linkLabel(x))} ↗</a>`)].filter(Boolean);
+      const links = [u && `<a href="${esc(u)}" target="_blank" rel="noopener">📍 Google マップ</a>`, hpUrl && `<a href="${esc(hpUrl)}" target="_blank" rel="noopener">🍺 ホットペッパー</a>`,
+        ...(s.links || []).map(safeUrl).filter(Boolean).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener">🔗 ${esc(linkLabel(x))}</a>`)].filter(Boolean);
       // 一覧の1行: 小さな写真(なければ頭文字)・店名・エリアとジャンル・みんなの票・◎○×。行を押すと開いて、写真・営業時間・住所・リンクが見える
       const thumb = h && safeUrl((h.photo && h.photo.mobile && h.photo.mobile.s) || (h.photo && h.photo.pc && h.photo.pc.s) || photo);
-      const on = opened.has(k), hasMore = !!(photo || det.length || links.length);
+      const on = opened.has(k), hasMore = !!(det.length || links.length);
       return `<div class="shop${g && +pub.go === i ? ' go' : ''}${on ? ' open' : ''}">
         <div class="hd2" data-o="${k}">
           ${thumb ? `<img class="th" src="${esc(thumb)}" alt="" loading="lazy">` : `<div class="th tx" style="background:${crest(s.name)}">${esc([...String(s.name || '?')][0])}</div>`}
@@ -59,9 +60,9 @@
           ${hasMore ? `<span class="chev">${on ? '˄' : '˅'}</span>` : ''}
         </div>
         ${on ? `<div class="more">
-          ${photo ? `<img class="ph" src="${esc(photo)}" alt="" loading="lazy"><div class="cr">画像提供：ホットペッパー グルメ</div>` : ''}
-          ${det.length ? `<div class="det">${det.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
-          ${links.length ? `<div class="lk">${links.join('')}</div>` : ''}
+
+          ${det.length ? `<dl class="det">${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+          ${links.length ? `<div class="lk">${links.join('')}</div>` : ''}${thumb ? '<div class="cr">画像提供：ホットペッパー グルメ</div>' : ''}
         </div>` : ''}
         <div class="row">${hasMore && !on ? `<button class="mo" data-o="${k}">詳しく見る</button>` : '<span></span>'}<span class="vbs">${btn(2, '◎')}${btn(1, '○')}${btn(0, '×')}</span></div></div>`;
     }).join('');

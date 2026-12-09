@@ -36,8 +36,11 @@
   #send{position:sticky;bottom:12px}
   .ph{display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;background:#eee}
   .cr{font-size:10.5px;color:var(--sub);text-align:right;margin:2px 0 6px}
-  .det{font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:6px}
-  .lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px}
+  .det{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:2px 0 0;padding:10px 12px;background:#F6F0E6;border-radius:12px;font-size:13px;line-height:1.55}
+  .det dt{color:var(--sub);font-weight:700;white-space:nowrap}
+  .det dd{margin:0;color:var(--ink);word-break:break-all}
+  .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .lk a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:700;text-decoration:none;color:var(--indigo)}
   .hd2{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
   .th{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
   .th.tx{display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Zen Old Mincho",serif;font-weight:700;font-size:24px}
@@ -73,7 +76,7 @@
     <input id="name" maxlength="20" placeholder="例: たろう" autocomplete="nickname">
     <p class="sub" style="margin-top:4px">◎ 行きたい / ○ いいよ / × パス を付けて、いちばん下の「送る」を押してください。名前と票は、ほかの人にも見えます。</p>
     <div id="list"></div>
-    <p class="note hide" id="hpc" style="text-align:center"><a href="http://webservice.recruit.co.jp/" target="_blank" rel="noopener">Powered by ホットペッパーグルメ Webサービス</a></p>
+    <p class="note hide" id="hpc" style="text-align:center"><a href="http://webservice.recruit.co.jp/" target="_blank" rel="noopener">Powered by ホットペッパーグルメ Webサービス</a><br>画像提供：ホットペッパー グルメ</p>
     <button id="send" type="button">送る</button>
     <p class="msg" id="msg"></p>
   </div>
