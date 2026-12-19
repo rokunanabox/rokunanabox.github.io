@@ -76,6 +76,16 @@
     const i = b.dataset.i, v = +b.dataset.v; if (mine[i] === v) delete mine[i]; else mine[i] = v;
     dirty = true; render();
   });
+  // 票の時刻。ルールは今の前後10分だけを受け付けるので、端末の時計が1分以上ずれていたらサーバーの時刻を使う
+  async function nowMs() {
+    const t = Date.now();
+    try {
+      const c = new AbortController(), w = setTimeout(() => c.abort(), 3000);
+      const r = await fetch('vote.js?t=' + t, { method: 'HEAD', cache: 'no-store', signal: c.signal }); clearTimeout(w);
+      const s = Date.parse(r.headers.get('date') || ''); if (s && Math.abs(s - t) > 6e4) return s;
+    } catch {}
+    return t;
+  }
   const say = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'ng'); };
   $('send').addEventListener('click', async () => {
     const name = $('name').value.replace(/\s+/g, ' ').trim().slice(0, 20);
@@ -85,7 +95,7 @@
     try {
       const u = auth.currentUser || (await auth.signInAnonymously()).user; uid = u.uid;
       const v = {}; for (const k of Object.keys(mine)) if (/^[0-9]$/.test(k) && [0, 1, 2].includes(mine[k])) v[k] = mine[k];
-      await db.doc(`pub/${key}/votes/${uid}`).set({ name, v, at: Date.now() });
+      await db.doc(`pub/${key}/votes/${uid}`).set({ name, v, at: await nowMs() });
       store.set('nm-vote-name', name); dirty = false;
       say('送りました。変えたいときは、付け直してもう一度「送る」を押してください。', true);
     } catch (err) {
